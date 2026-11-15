@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Weather Brackets",
+        "description": "Pick the weather entity to build forecast brackets from. Bracket length and number of days can be changed afterwards under Configure.",
+        "data": {
+          "entity_id": "Weather forecast entity"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Brackets for this weather entity already exist."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Weather Brackets options",
+        "data": {
+          "forecast_days": "Days to show",
+          "bracket_hours": "Bracket length",
+          "update_minutes": "Refresh every"
+        },
+        "data_description": {
+          "forecast_days": "Days past the end of the hourly forecast are filled from the daily forecast as 'All day' rows.",
+          "bracket_hours": "How many hours of the hourly forecast each row covers.",
+          "update_minutes": "The brackets also rebuild whenever the weather entity updates."
+        }
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Refresh",
+      "description": "Re-fetch the forecasts and rebuild the brackets for every location."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "domain": "weather_brackets",
+  "name": "Weather Brackets",
+  "codeowners": ["@DanteWinters"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "weather"],
+  "documentation": "https://github.com/DanteWinters/weather-brackets",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/DanteWinters/weather-brackets/issues",
+  "requirements": [],
+  "version": "1.3.1"
+}
