@@ -2,15 +2,26 @@
 
 A Home Assistant integration and dashboard card that turn any weather entity's forecast into short time brackets per day (6 hours by default): the most relevant condition, the high temperature, total rain and the strongest wind for each bracket.
 
-```
-Today 12. November
-  22–00   🌙   29°            9
-Friday 13. November
-  00–06   🌙   24°           12
-  06–12   ☀️   37°           12
-  12–18   🌧   40°   1.8     14
-  18–00   🌙   38°           13
-```
+<img src="docs/images/card.png" width="500" alt="The Weather Brackets card showing two brackets for today" />
+
+The card shows each day as a dark, rounded panel, with the panels stacked together as one block. Each panel has the day's name at the top and one row per bracket:
+
+| Column | Example | |
+|---|---|---|
+| Time | `06–12` | The bracket's hours, or "All day" for days filled in from the daily forecast. |
+| Condition | weather icon | A Home Assistant weather icon, coloured by condition (yellow sun, blue rain, grey cloud, …). Clear and partly cloudy brackets at night get the night icons. |
+| Temperature | `37°` | The high, in orange. "All day" rows also show the low, smaller and faded. |
+| Rain | `1.8` | Total precipitation, in blue. Left empty when there's none. |
+| Wind | `14` | The strongest wind speed. |
+
+Rain and wind are in the units your weather entity uses (for example mm and km/h). The panels are semi-transparent and the card has no frame or shadow, so your dashboard's background shows through.
+
+<details>
+<summary>A full forecast, with "All day" rows for the later days</summary>
+
+<img src="docs/images/card-forecast.png" width="400" alt="The Weather Brackets card showing six days, the last three as All day rows" />
+
+</details>
 
 ## Requirements
 
@@ -52,7 +63,7 @@ The action `weather_brackets.refresh` re-fetches the forecasts for every locatio
 
 ## Card
 
-The card is loaded automatically by the integration, with no dashboard resource to add. Add it from **Add card → Weather Brackets Card** and configure it in the UI editor, or in YAML:
+The card is loaded automatically by the integration, with no dashboard resource to add. Add it from **Add card → Weather Brackets Card**. The card picker shows a short preview (your own forecast once a brackets sensor exists, otherwise a sample). Configure it in the UI editor, or in YAML:
 
 ```yaml
 type: custom:weather-brackets-card
